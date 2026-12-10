@@ -1421,7 +1421,7 @@ function PickYoursMain({ sheetId, onSwitchSheet }: {
             className="comparison-board"
             style={{ ["--slot" as any]: `${BOARD_SLOT}px`, ["--gap" as any]: `${BOARD_GAP}px` }}
           >
-            <h2 style={{ textAlign: "center", marginBottom: matchOn ? "6px" : "30px" }}>
+            <h2 data-html2canvas-ignore={sheetId === "school" && !roomName ? "true" : undefined} style={{ textAlign: "center", marginBottom: matchOn ? "6px" : "30px" }}>
               {roomName ? t("resultTitleRoom", { name: roomName }) : t("resultTitleDefault")}
             </h2>
             {matchOn && <p className="match-subtitle">{t("matchSubtitle", { name: baseLabel })}</p>}

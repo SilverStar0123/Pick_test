@@ -17,10 +17,10 @@ export default function SchoolRoomSign({ id, name }: { id: string; name: string 
   return (
     <span title={name} style={{
       display: "inline-flex", alignItems: "center", justifyContent: "center",
-      gap: 4, padding: "3px 4px", maxWidth: "100%", boxSizing: "border-box",
+      gap: 2, padding: "3px 2px", maxWidth: "100%", boxSizing: "border-box",
       backgroundColor: "#fff", color: "#202420", border: "1px solid #bcc1bc",
       borderTop: "3px solid " + color, borderRadius: 3, whiteSpace: "nowrap",
-      fontSize: 13, fontWeight: 700, lineHeight: "18px"
+      fontSize: classroom ? 20 : name.length >= 4 ? 16 : 18, fontWeight: 700, lineHeight: "24px"
     }}>
       <span aria-hidden="true" style={screw} />
       {classroom ? id : name}
