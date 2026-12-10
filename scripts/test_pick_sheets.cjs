@@ -39,7 +39,7 @@ const actualRows = require('papaparse').parse(fs.readFileSync(path.join(src,'../
 const papa={parse:(u,opts)=>{const file=u.split('/').at(-1).split('?')[0];opts.complete({data:mockRows[file]||[]})}};
 const assets={avatarUri:x=>'avatar:'+x,badgeUri:x=>'badge:'+x,resolveAsset:x=>x,resolveImg:(x,d)=>x?d+'/'+x:undefined};
 const config={MEMBER_IMG_DIR:'img',LOGO_IMG_DIR:'img/logo',agencyConfig:[]};
-const csv=compile('csv.ts',{'./config':config,'./pickSheets':sheets,'./assets':assets,'papaparse':papa});
+const csv=compile('csv.ts',{'./config':config,'./pickSheets':sheets,'./assets':assets,'papaparse':papa,'./schoolPortraits':{schoolPortrait:async()=>undefined}});
 assert.deepEqual(csv.splitSheetUnits('Eve| Adam |Eve|'),['Eve','Adam']);
 Promise.all([csv.loadSheetAgencies('special'),csv.loadSheetAgencies('shuffle1'),csv.loadSheetAgencies('shuffle2')]).then(([special,shuffle1,shuffle2])=>{
   assert.equal(special.length,1);
