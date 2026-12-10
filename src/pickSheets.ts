@@ -19,7 +19,7 @@ export const SPECIAL_UNIT_SECTIONS = [
   {
     id: "featured",
     labels: { ko: "활동 유닛", en: "Active Units", ja: "活動ユニット" },
-    units: ["Eve", "Adam", "Double Face", "J&A",  "프로듀서"]
+    units: ["Eve", "Adam", "Double Face", "J&A",  "프로듀서", "슈퍼 아이돌"]
   },
   {
     id: "legacy",
@@ -29,7 +29,7 @@ export const SPECIAL_UNIT_SECTIONS = [
   {
     id: "stories",
     labels: { ko: "임시 유닛", en: "Project Teams", ja: "企画チーム" },
-    units: ["team 우시와카마루", "트로이메라이", "Lilith", "Rain-bows", "Ba-barrier", "슈퍼 아이돌"]
+    units: ["team 우시와카마루", "트로이메라이", "Lilith", "Rain-bows", "Ba-barrier"]
   }
 ] as const;
 
@@ -92,7 +92,7 @@ export const PICK_SHEETS: Record<PickSheetId, PickSheet> = {
   school: {
     id: "school",
     source: "Yume_school",
-    multiplayer: false,
+    multiplayer: true,
     showInIndex: true,
     collection: "schoolRooms",
     route: "#/picks/school",
