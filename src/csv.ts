@@ -156,6 +156,15 @@ export async function loadSheetAgencies(sheet: PickSheetId): Promise<Agency[]> {
     ? [...SPECIAL_UNITS.filter((unit) => csvUnitNames.includes(unit)),
        ...csvUnitNames.filter((unit) => !(SPECIAL_UNITS as readonly string[]).includes(unit))]
     : sheet === "school" ? csvUnitNames.sort((a, b) => a.localeCompare(b, "ko", { numeric: true })) : csvUnitNames;
+  const schoolImages = new Map<string, string>();
+  if (sheet === "school") {
+    const { schoolPortrait } = await import("./schoolPortraits");
+    await Promise.all(rows.filter(r => groupNames(r[source] || "").length).map(async row => {
+      const file = stripQuotes(row.img);
+      const portrait = await schoolPortrait(file);
+      if (portrait) schoolImages.set(file, portrait);
+    }));
+  }
   const groups: Group[] = names.flatMap((unit) => {
     const roster = rows.filter((r) => groupNames(r[source] || "").includes(unit));
     if (!roster.length) return []; // CSV가 준비되지 않은 팀은 빈 선택지로 표시하지 않음
@@ -170,7 +179,7 @@ export async function loadSheetAgencies(sheet: PickSheetId): Promise<Agency[]> {
       return {
         id, groupId: unit, name,
         names: { en: stripQuotes(r.name_en), ja: stripQuotes(r.name_ja) },
-        img: resolveImg(chosenImg, MEMBER_IMG_DIR) || fallback, fallback
+        img: schoolImages.get(chosenImg) || resolveImg(chosenImg, MEMBER_IMG_DIR) || fallback, fallback
       };
     });
     const label = sheet === "school" && /^\d+-[A-Z]$/.test(unit) ? `유메노사키 ${unit}` : unit;
